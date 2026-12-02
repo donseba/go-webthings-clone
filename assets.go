@@ -8,10 +8,12 @@ import (
 )
 
 // The themes' JavaScript packages, listed in importmap.json, are vendored
-// into assets/vendor with their licences and a lock file of their integrity
-// (task vendor), and embedded in the program, so it needs no network.
+// into assets/packages with their licences and a lock file of their
+// integrity (task vendor), and embedded in the program, so it needs no
+// network. The folder is not named vendor: a Go module leaves out the files
+// below a folder of that name, so a copy made with gonew would miss them.
 //
-//go:generate go run github.com/donseba/go-importmap/cmd/importmap vendor -config importmap.json -out assets/vendor
+//go:generate go run github.com/donseba/go-importmap/cmd/importmap vendor -config importmap.json -out assets/packages
 
 //go:embed assets
 var assetFiles embed.FS
@@ -28,5 +30,5 @@ func importMap() (*importmap.ImportMap, error) {
 		return nil, err
 	}
 
-	return importmap.FromFS(files, "vendor/"+importmap.LockFile)
+	return importmap.FromFS(files, "packages/"+importmap.LockFile)
 }

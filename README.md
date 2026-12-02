@@ -3,14 +3,21 @@
 Copy this folder to start a website. You build the frontend; WebThings is the
 backend: database, admin, pages, media, languages and modules.
 
+```sh
+go run golang.org/x/tools/cmd/gonew@latest github.com/donseba/go-webthings-clone example.com/my-site
+```
+
+copies it into `my-site` with your own module path instead of
+`example.com/my-site`. The folder holds:
+
 ```text
 main.go         configuration and the list of modules
 templates/      one folder per theme
   default/        the plain theme: layout, pages and one folder per module (Go templates)
   default/assets/ CSS, JavaScript and images, served at /theme/
   editorial/      a second, complete theme (see The editorial theme below)
-importmap.json  the themes' JavaScript packages, vendored in assets/vendor/
-assets.go       embeds assets/vendor/ and makes it the site's import map
+importmap.json  the themes' JavaScript packages, vendored in assets/packages/
+assets.go       embeds assets/packages/ and makes it the site's import map
 translations/   the website's own UI texts per language (en.po, nl.po, ...)
 var/            database and uploads, created on first start
 ```
@@ -235,7 +242,7 @@ and form loads a whole page.
 
 The theme loads htmx and go-partial's `partial-interactions` through the
 site's import map. `importmap.json` lists htmx 4.0.0, which `task vendor`
-downloads into `assets/vendor/` with its 0BSD licence and a lock file of
+downloads into `assets/packages/` with its 0BSD licence and a lock file of
 its integrity; `assets.go` embeds the folder and `main.go` passes it as
 `Config.ImportMap`, so the site needs no network. Core adds go-partial's
 browser clients to the map. The layout's `{{importmap}}` maps them,
@@ -326,4 +333,5 @@ go-webthings out next to it and build both in a Go workspace; see
 [Development](https://github.com/donseba/go-webthings#development) in
 go-webthings' README.
 
-After copying, change the module path in `go.mod`.
+gonew sets the module path; after copying the folder another way, change
+the module path in `go.mod`.
