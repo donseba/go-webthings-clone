@@ -1,7 +1,7 @@
 // The editorial theme's script. The site works without it: links then load
 // whole pages and forms return to their anchor through the back field
 // form_open writes. The layout's {{importmap}} maps the names it imports:
-// htmx, vendored in the site's assets/vendor (importmap.json), which starts
+// htmx, vendored in the site's assets/packages (importmap.json), which starts
 // itself, and go-partial's interactions client, which core adds.
 import "htmx";
 // A link that gets a 5xx answer, or none, loads as a whole page, and a form

@@ -128,7 +128,7 @@ func TestEditorialTheme(t *testing.T) {
 			`data-accent="vermilion"`, `data-text="serif"`, `class="skip-link" href="#content"`,
 			`hreflang="x-default"`, `<script type="application/ld+json">`,
 			`/theme/editorial/site.css?v=`, `/theme/editorial/site.js?v=`, `integrity="sha384-`,
-			`<script type="importmap"`, `"htmx": "/assets/vendor/htmx/htmx.esm.min.js?v=`,
+			`<script type="importmap"`, `"htmx": "/assets/packages/htmx/htmx.esm.min.js?v=`,
 			`"partial-interactions": "/assets/partial-interactions.js?v=`, `data-partial-reload-on-error=""`, `hx-status:5xx:inherited="swap:none push:false"`,
 			`id="menu"`, `id="menu-`, `id="languages"`, `id="editor"`, `id="newsletter"`, "Laatste nieuws", "Binnenkort",
 		},
@@ -158,11 +158,11 @@ func TestEditorialTheme(t *testing.T) {
 	visitor.Expect("/nl/nieuws/category/haven", http.StatusOK,
 		`<p class="kicker"><a href="/nl/nieuws">Nieuws</a></p>`, "<h1>Haven</h1>", `/nl/nieuws/category/haven/feed.atom`)
 
-	// The import map's files: htmx, vendored in assets/vendor, and
+	// The import map's files: htmx, vendored in assets/packages, and
 	// go-partial's interactions client, which core adds; site.js imports
 	// both.
 	visitor.Expect("/theme/editorial/site.js", http.StatusOK, `import "htmx";`, `import "partial-interactions";`)
-	visitor.Expect("/assets/vendor/htmx/htmx.esm.min.js", http.StatusOK)
+	visitor.Expect("/assets/packages/htmx/htmx.esm.min.js", http.StatusOK)
 	visitor.Expect("/assets/partial-interactions.js", http.StatusOK, "reloadOnError")
 
 	// Live search asks for the results, which come with the regions out of

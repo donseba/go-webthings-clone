@@ -34,7 +34,7 @@ tasks:
     cmd: go run . translations check {{.CLI_ARGS}}
 
   vendor:
-    desc: Vendor the themes' JavaScript packages (importmap.json) into assets/vendor with their licences and lock file
+    desc: Vendor the themes' JavaScript packages (importmap.json) into assets/packages with their licences and lock file
     cmd: go generate -run importmap .
 
   build:
