@@ -1,7 +1,9 @@
 # WebThings starter
 
 Copy this folder to start a website. You build the frontend; WebThings is the
-backend: database, admin, pages, media, languages and modules.
+backend: database, admin, pages, media, languages and modules. To see a
+finished site first, look around [the demo](https://demo.gowebthings.com) and
+its admin, with a read-only account of your own.
 
 ```sh
 go run golang.org/x/tools/cmd/gonew@latest github.com/donseba/go-webthings-clone example.com/my-site
