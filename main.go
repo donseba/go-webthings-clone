@@ -55,7 +55,7 @@ func main() {
 		Driver:        env("WEBTHINGS_DB_DRIVER", "sqlite"),
 		DSN:           os.Getenv("WEBTHINGS_DB_DSN"),
 		Locales:       siteLocales,
-		AdminLanguage: env("WEBTHINGS_ADMIN_LANGUAGE", "nl"),
+		AdminLanguage: env("WEBTHINGS_ADMIN_LANGUAGE", "en"),
 		AdminEmail:    os.Getenv("WEBTHINGS_ADMIN_EMAIL"),
 		AdminPassword: os.Getenv("WEBTHINGS_ADMIN_PASSWORD"),
 		Insecure:      os.Getenv("WEBTHINGS_INSECURE_HTTP") == "true",
@@ -147,8 +147,11 @@ func main() {
 	}
 }
 
-// siteLocales are the website's languages; the first is the default.
-var siteLocales = locales.Config{Default: "nl", Enabled: []string{"nl", "en"}}
+// siteLocales are the website's languages at its first start: English only.
+// After that, editors add languages under Site settings, which ignores this
+// value; translations/ already holds the starter's texts in English and
+// Dutch.
+var siteLocales = locales.Config{Default: "en", Enabled: []string{"en"}}
 
 // siteModules are the modules of the website; main_test.go starts the same.
 //

@@ -16,8 +16,15 @@ import (
 
 	webthings "github.com/donseba/go-webthings"
 	"github.com/donseba/go-webthings/frontend"
+	"github.com/donseba/go-webthings/locales"
 	"github.com/donseba/go-webthings/sitetest"
 )
+
+// testLocales are the languages the tests run the site in: Dutch first and
+// English, so the pages are checked with the starter's Dutch translations
+// and in a second language too. The site itself starts in English only
+// (siteLocales).
+var testLocales = locales.Config{Default: "nl", Enabled: []string{"nl", "en"}}
 
 // TestTemplates starts the website with its own templates, translations and
 // modules, adds a page for every module and some content, and renders every
@@ -91,7 +98,9 @@ func TestTemplates(t *testing.T) {
 				}
 			}
 
-			visitor.Expect("/nl/bestaat-niet", http.StatusNotFound, `<main id="content"`)
+			// Every theme's 404 page, also the default one that themes
+			// without their own fall back to, in the page's language.
+			visitor.Expect("/nl/bestaat-niet", http.StatusNotFound, `<main id="content"`, "Deze pagina bestaat niet", "Terug naar de startpagina")
 
 			// The guestbook form posts as before; its fields come from the module.
 			message := url.Values{
@@ -235,7 +244,7 @@ func startSite(t *testing.T, theme string) *sitetest.Site {
 	options := sitetest.Options{
 		Files: os.DirFS("templates"),
 		Configure: func(config *webthings.Config) {
-			config.Locales = siteLocales
+			config.Locales = testLocales
 			config.Translations = translations
 			config.ImportMap = imports
 		},
@@ -325,7 +334,7 @@ func TestErrorPage(t *testing.T) {
 	options := sitetest.Options{
 		Files: files,
 		Configure: func(config *webthings.Config) {
-			config.Locales = siteLocales
+			config.Locales = testLocales
 			config.Translations = translations
 			config.ImportMap = imports
 		},
@@ -377,7 +386,7 @@ func TestDevelopment(t *testing.T) {
 	options := sitetest.Options{
 		Files: os.DirFS(dir),
 		Configure: func(config *webthings.Config) {
-			config.Locales = siteLocales
+			config.Locales = testLocales
 			config.Translations = translations
 			config.ImportMap = imports
 			// main leaves the output cache to the site setting.

@@ -36,8 +36,7 @@ The first start creates an admin account from `WEBTHINGS_ADMIN_EMAIL` and
 site). After that the account is kept and these variables are ignored.
 Started without them, the site logs a one-time setup link instead, where
 you create the first administrator, and the admin then opens its setup
-guide, Getting started (*Aan de slag* in the Dutch admin, the starter's
-default).
+guide, Getting started.
 
 ```sh
 go run . admin you@example.com
@@ -194,8 +193,11 @@ without the error, which goes to the log.
   (Site settings → Security), blocks.
   `WEBTHINGS_THEME=dark task templates -- <key>` writes starting points into
   another theme.
-- **Languages**: the content languages are set in the admin (Site settings).
-  Translate your own template texts in `translations/<language>.po`; see
+- **Languages**: the site starts in English only (`siteLocales` in
+  `main.go`); after the first start the content languages are set in the
+  admin (Site settings). `translations/` has the starter's texts in English
+  and Dutch, so ticking Nederlands there gives a bilingual site. Translate
+  your own template texts in `translations/<language>.po`; see
   [Translations](#translations).
 - **Database**: SQLite in `var/` by default; the SQLite driver is pure Go, so
   the site builds without cgo (`CGO_ENABLED=0`). Set `WEBTHINGS_DB_DRIVER` to
@@ -270,7 +272,7 @@ else in `webthings.Config`.
 | `WEBTHINGS_STATE_DIR` | `var` | Folder for the SQLite database and uploaded media. |
 | `WEBTHINGS_DB_DRIVER` | `sqlite` | `sqlite` (`sqlite3` works too), `pgx` or `mysql`. |
 | `WEBTHINGS_DB_DSN` | `site.sqlite` in the state folder | Database connection string; required for `pgx` and `mysql`. |
-| `WEBTHINGS_ADMIN_LANGUAGE` | `nl` | Admin language, `en` or `nl`. |
+| `WEBTHINGS_ADMIN_LANGUAGE` | `en` | Admin language, `en` or `nl`. |
 | `WEBTHINGS_ADMIN_EMAIL`, `WEBTHINGS_ADMIN_PASSWORD` | | First admin account, created on the first start only. |
 | `WEBTHINGS_INSECURE_HTTP` | | `true` allows session cookies over plain HTTP, for local development only (`task run` sets it). |
 | `WEBTHINGS_DEVELOPMENT` | | `true` turns on development mode (`task dev` sets it): templates reload on every request, failing pages show the error, no output cache. Never in production. |
