@@ -98,7 +98,9 @@ func TestTemplates(t *testing.T) {
 				}
 			}
 
-			visitor.Expect("/nl/bestaat-niet", http.StatusNotFound, `<main id="content"`)
+			// Every theme's 404 page, also the default one that themes
+			// without their own fall back to, in the page's language.
+			visitor.Expect("/nl/bestaat-niet", http.StatusNotFound, `<main id="content"`, "Deze pagina bestaat niet", "Terug naar de startpagina")
 
 			// The guestbook form posts as before; its fields come from the module.
 			message := url.Values{
