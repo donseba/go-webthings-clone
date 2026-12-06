@@ -14,8 +14,8 @@ github.com/donseba/go-router v0.12.0 h1:HxVMHNrAxTKbGu1VlWV3PejZGA5pgrYeGHRQmLTi
 github.com/donseba/go-router v0.12.0/go.mod h1:v++aGKy3vLsBP8mJugmQeSaBGY9bwSiBQRsWGEsGvJ0=
 github.com/donseba/go-translator/v2 v2.0.0 h1:LCRjaGxnW0ofTEK2c9TEEehHU+ocigQDkrPWGoxjnbQ=
 github.com/donseba/go-translator/v2 v2.0.0/go.mod h1:lhhs3Eg52XRDG+I5bAM4tieVw1OZwp7Bk/i25l4GMQM=
-github.com/donseba/go-webthings v0.1.1 h1:3e9B5H5435dzXPfp8POSOMZnMrCA5+Th0NraDkI9Yaw=
-github.com/donseba/go-webthings v0.1.1/go.mod h1:BgJ0FmjQofmqXUvldGP5sjGMtwMAj8xpyBCZcfKayLQ=
+github.com/donseba/go-webthings v0.1.4 h1:JhbCljefLryNwyZWrOrq6D9pQlmWcNMU84pd+WWSfGI=
+github.com/donseba/go-webthings v0.1.4/go.mod h1:AXnb4ZjSxmJqDi+/AUlxNfklQRfM4evq4GCZV59K3vI=
 github.com/dustin/go-humanize v1.0.1 h1:GzkhY7T5VNhEkwH0PVJgjz+fX1rhBrR7pRT3mDkpeCY=
 github.com/dustin/go-humanize v1.0.1/go.mod h1:Mu1zIs6XwVuF/gI1OepvI0qD18qycQx+mFykh5fBlto=
 github.com/ebitengine/purego v0.10.1 h1:dewVBCBT2GaMu1SrNTYxQhgQBethzfhiwvZiLGP/qyY=
