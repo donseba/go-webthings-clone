@@ -4,7 +4,7 @@ go 1.27.3
 
 require (
 	github.com/donseba/go-importmap v1.5.0
-	github.com/donseba/go-webthings v0.1.1
+	github.com/donseba/go-webthings v0.1.4
 )
 
 require (
